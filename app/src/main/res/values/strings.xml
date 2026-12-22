@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">FloatShot</string>
+
+    <!-- Notificación del servicio -->
+    <string name="notif_channel_name">Burbuja de captura</string>
+    <string name="notif_channel_desc">Mantiene activa la burbuja flotante de capturas.</string>
+    <string name="notif_title">FloatShot está activo</string>
+    <string name="notif_text">Toca la burbuja para capturar la pantalla.</string>
+    <string name="notif_action_capture">Capturar pantalla</string>
+    <string name="notif_action_stop">Detener</string>
+
+    <!-- Burbuja y menú flotante -->
+    <string name="bubble_cd">Burbuja de captura de FloatShot</string>
+    <string name="bubble_reconnect">Toca para reconectar la captura</string>
+    <string name="menu_full">Pantalla completa</string>
+    <string name="menu_square">Cuadrado</string>
+    <string name="menu_circle">Círculo</string>
+    <string name="menu_close">Cerrar menú</string>
+
+    <!-- Selector de área -->
+    <string name="sel_cancel">Cancelar</string>
+    <string name="sel_capture">Capturar</string>
+    <string name="sel_shape_square">Forma cuadrada</string>
+    <string name="sel_shape_circle">Forma circular</string>
+    <string name="sel_lock_on">Proporción 1:1 bloqueada</string>
+    <string name="sel_lock_off">Proporción libre</string>
+    <string name="sel_hint">Arrastra para mover · Pellizca para cambiar el tamaño</string>
+    <string name="sel_dims">%1$d × %2$d px</string>
+
+    <!-- Tarjeta de vista previa -->
+    <string name="preview_title">Captura guardada</string>
+    <string name="preview_subtitle">Imágenes/FloatShot · %1$d × %2$d</string>
+    <string name="preview_share">Compartir</string>
+    <string name="preview_delete">Eliminar</string>
+    <string name="preview_deleted">Captura eliminada</string>
+    <string name="preview_open">Abrir captura</string>
+    <string name="share_chooser">Compartir captura</string>
+
+    <!-- Avisos -->
+    <string name="toast_saved">Captura guardada</string>
+    <string name="toast_save_failed">No se pudo guardar la captura</string>
+    <string name="toast_capture_failed">No se pudo capturar la pantalla</string>
+    <string name="toast_projection_lost">La captura se detuvo. Toca la burbuja para reconectar.</string>
+    <string name="toast_projection_denied">Debes aceptar el permiso de captura para usar FloatShot</string>
+    <string name="toast_projection_error">No se pudo iniciar la captura de pantalla</string>
+    <string name="toast_stopped">FloatShot detenido</string>
+
+    <!-- Pantalla principal -->
+    <string name="status_active">Activo</string>
+    <string name="status_inactive">Inactivo</string>
+    <string name="hero_title_idle">Captura en un toque</string>
+    <string name="hero_title_running">Burbuja activa</string>
+    <string name="hero_sub_idle">Una burbuja flotante para capturar la pantalla completa, un recuadro o un círculo.</string>
+    <string name="hero_sub_running">Sal de la app: la burbuja flota sobre cualquier pantalla. Tócala para capturar.</string>
+    <string name="cta_start">Iniciar burbuja</string>
+    <string name="cta_stop">Detener burbuja</string>
+    <string name="cta_grant_overlay">Permitir superposición</string>
+    <string name="cta_grant_notifications">Permitir notificaciones</string>
+    <string name="cta_grant_storage">Permitir almacenamiento</string>
+    <string name="tip_projection">Android te pedirá permiso para capturar la pantalla. Acéptalo para activar la burbuja.</string>
+
+    <!-- Permisos -->
+    <string name="setup_title">Antes de empezar</string>
+    <string name="setup_overlay_title">Mostrar sobre otras apps</string>
+    <string name="setup_overlay_desc">Necesario para que la burbuja flote encima de cualquier pantalla.</string>
+    <string name="setup_notif_title">Notificaciones</string>
+    <string name="setup_notif_desc">Recomendado: te permite detener la burbuja desde la barra de estado.</string>
+    <string name="setup_storage_title">Guardar imágenes</string>
+    <string name="setup_storage_desc">Necesario en Android 9 o inferior para guardar en Imágenes.</string>
+    <string name="setup_allow">Permitir</string>
+    <string name="setup_done">Listo</string>
+
+    <!-- Modos -->
+    <string name="modes_title">Tres modos de captura</string>
+    <string name="mode_full_title">Pantalla completa</string>
+    <string name="mode_full_desc">Todo lo que ves, al instante.</string>
+    <string name="mode_square_title">Cuadrado</string>
+    <string name="mode_square_desc">Mueve y ajusta el recuadro.</string>
+    <string name="mode_circle_title">Círculo</string>
+    <string name="mode_circle_desc">Recorte redondo con fondo transparente.</string>
+
+    <!-- Personalización -->
+    <string name="custom_title">A tu medida</string>
+    <string name="custom_bubble_size">Tamaño de la burbuja</string>
+    <string name="custom_bubble_opacity">Opacidad</string>
+    <string name="custom_format">Formato de imagen</string>
+    <string name="custom_format_hint">Los recortes circulares siempre se guardan en PNG para conservar la transparencia.</string>
+    <string name="custom_sound">Sonido de obturador</string>
+    <string name="custom_haptics">Vibración</string>
+    <string name="custom_preview">Vista previa tras capturar</string>
+    <string name="format_png">PNG</string>
+    <string name="format_jpg">JPG</string>
+
+    <!-- Capturas recientes -->
+    <string name="recent_title">Capturas recientes</string>
+    <string name="recent_empty_title">Aún no hay capturas</string>
+    <string name="recent_empty_desc">Tus capturas aparecerán aquí. Se guardan en Imágenes/FloatShot.</string>
+    <string name="recent_open">Abrir captura</string>
+    <string name="footer_saved_in">Las capturas se guardan en Imágenes/FloatShot.</string>
+    <string name="footer_version">FloatShot %1$s</string>
+</resources>

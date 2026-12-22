@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fs_ink_900">#FF070A13</color>
+    <color name="fs_ink_800">#FF0B1020</color>
+    <color name="fs_ink_700">#FF121A2E</color>
+    <color name="fs_ink_600">#FF1A2440</color>
+    <color name="fs_line">#FF26324F</color>
+    <color name="fs_violet">#FF7C5CFF</color>
+    <color name="fs_cyan">#FF22D3EE</color>
+    <color name="fs_success">#FF34D399</color>
+    <color name="fs_warning">#FFFBBF24</color>
+    <color name="fs_danger">#FFFB7185</color>
+    <color name="fs_text_primary">#FFEAF0FF</color>
+    <color name="fs_text_secondary">#FF9AA7C7</color>
+    <color name="fs_window_bg">#FFF4F6FC</color>
+</resources>
