@@ -26,7 +26,7 @@ import com.floatshot.app.data.SavedShot
 import kotlin.math.abs
 
 /**
- * Tarjeta que aparece tras capturar: miniatura, dimensiones y acciones (compartir / eliminar).
+ * Tarjeta que aparece tras capturar: miniatura, dimensiones y acciones (editar / compartir / eliminar).
  * Se cierra sola con una barra de progreso, o deslizándola hacia un lado. Tocarla abre la imagen.
  */
 internal class PreviewCardView(
@@ -39,6 +39,7 @@ internal class PreviewCardView(
 
     interface Listener {
         fun onOpen()
+        fun onEdit()
         fun onShare()
         fun onDelete()
 
@@ -134,12 +135,17 @@ internal class PreviewCardView(
         // Acciones
         val actions = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
         actions.addView(
-            actionPill(R.drawable.ic_share, R.string.preview_share, primary = true) { listener.onShare() },
+            actionPill(R.drawable.ic_edit, R.string.preview_edit, primary = true) { listener.onEdit() },
             LinearLayout.LayoutParams(0, context.dpInt(42), 1f)
         )
         actions.addView(
-            actionPill(R.drawable.ic_delete, R.string.preview_delete, primary = false) { listener.onDelete() },
+            actionPill(R.drawable.ic_share, R.string.preview_share, primary = false) { listener.onShare() },
             LinearLayout.LayoutParams(0, context.dpInt(42), 1f).apply { leftMargin = context.dpInt(10) }
+        )
+        actions.addView(
+            deleteButton { listener.onDelete() },
+            LinearLayout.LayoutParams(context.dpInt(42), context.dpInt(42))
+                .apply { leftMargin = context.dpInt(10) }
         )
         content.addView(
             actions,
@@ -190,7 +196,7 @@ internal class PreviewCardView(
             roundRectDrawable(0x14FFFFFF, context.dp(21f), Pal.line, context.dpInt(1))
         }
         val icon = ImageView(context).apply {
-            setImageDrawable(context.tintedIcon(iconRes, if (primary) Color.WHITE else Pal.danger))
+            setImageDrawable(context.tintedIcon(iconRes, if (primary) Color.WHITE else Pal.textPrimary))
             scaleType = ImageView.ScaleType.CENTER_INSIDE
         }
         addView(icon, LinearLayout.LayoutParams(context.dpInt(18), context.dpInt(18)))
@@ -211,6 +217,17 @@ internal class PreviewCardView(
         contentDescription = context.getString(textRes)
         setOnClickListener { onClick() }
         addPressFeedback(0.96f)
+    }
+
+    private fun deleteButton(onClick: () -> Unit): ImageView = ImageView(context).apply {
+        setImageDrawable(context.tintedIcon(R.drawable.ic_delete, Pal.danger))
+        scaleType = ImageView.ScaleType.CENTER_INSIDE
+        background = roundRectDrawable(0x14FFFFFF, context.dp(21f), Pal.line, context.dpInt(1))
+        val p = context.dpInt(11)
+        setPadding(p, p, p, p)
+        contentDescription = context.getString(R.string.preview_delete)
+        setOnClickListener { onClick() }
+        addPressFeedback(0.92f)
     }
 
     // ------------------------------------------------------------------ animación y tiempo

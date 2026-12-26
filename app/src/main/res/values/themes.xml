@@ -17,4 +17,13 @@
         <item name="android:windowAnimationStyle">@null</item>
         <item name="android:windowContentOverlay">@null</item>
     </style>
+
+    <!-- El editor de capturas es siempre oscuro. -->
+    <style name="Theme.FloatShot.Editor" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fs_ink_900</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">@color/fs_violet</item>
+    </style>
 </resources>

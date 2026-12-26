@@ -54,6 +54,14 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.NoDisplay" />
 
+        <!-- Editor de capturas (dibujo y texto). Tarea propia: al cerrarlo se vuelve a donde estabas -->
+        <activity
+            android:name=".editor.EditorActivity"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.editor"
+            android:theme="@style/Theme.FloatShot.Editor"
+            android:windowSoftInputMode="adjustResize" />
+
         <service
             android:name=".service.FloatingService"
             android:exported="false"

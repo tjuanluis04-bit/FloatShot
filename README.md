@@ -1,6 +1,8 @@
 # FloatShot
 
-Burbuja flotante para Android que captura la pantalla **completa**, en **cuadrado** o en **círculo**.
+Burbuja flotante para Android que captura la pantalla **completa**, en **cuadrado** o en **círculo**,
+y permite editar cada captura: **dibujo**, **resaltador**, **flechas y figuras**, **texto** y
+**ocultar datos privados**.
 
 - Android 8.0 (API 26) o superior
 - Kotlin, Jetpack Compose (pantalla principal) y vistas nativas (controles flotantes)
@@ -67,11 +69,37 @@ Copia el APK al teléfono, ábrelo y permite *instalar apps desconocidas* cuando
      pellizcar o dibujar uno nuevo).
 4. **Arrastra** la burbuja para moverla. Suéltala sobre la **X** para cerrarla.
 
-Después de cada captura aparece una vista previa para compartirla o borrarla. Las imágenes se guardan en
+Después de cada captura aparece una vista previa para editarla, compartirla o borrarla. Las imágenes se guardan en
 `Pictures/FloatShot`. Los recortes circulares siempre se guardan en PNG para conservar la transparencia.
 
 Desde la app puedes cambiar el tamaño y la opacidad de la burbuja, el formato (PNG o JPG), el sonido,
 la vibración y la vista previa.
+
+## Editar una captura
+
+En la vista previa, pulsa **Editar**. La barra inferior tiene estas herramientas:
+
+| Herramienta    | Cómo se usa                                                                      |
+|----------------|----------------------------------------------------------------------------------|
+| Lápiz          | Traza con el dedo.                                                               |
+| Resaltador     | Trazo ancho y translúcido; recuerda su propio color.                             |
+| Flecha         | Arrastra desde el inicio hasta lo que quieras señalar.                           |
+| Rectángulo     | Arrastra de una esquina a la contraria.                                          |
+| Círculo        | Igual, para óvalos; si el arrastre es casi redondo se ajusta a un círculo.       |
+| Texto          | Toca para añadir. Arrastra, pellizca o toca de nuevo para corregirlo o borrarlo. |
+| Ocultar        | Arrastra sobre la zona y elige **Pixelar**, **Difuminar** o **Tapar**.           |
+
+- **Para contraseñas y números de tarjeta usa «Tapar».** Pixelar y difuminar impiden leer a simple vista,
+  pero en texto pequeño o muy previsible existen técnicas para intentar reconstruirlo.
+- **Deshacer y rehacer:** flechas de la barra superior.
+- **Guardar:** crea una copia (el nombre termina en `_edit`). La captura original no cambia.
+- **Compartir:** guarda la copia y abre el menú de compartir.
+
+La original **sigue en la galería con todos sus datos**: si ocultaste algo privado, comparte la copia editada
+(o bórrala después desde tu galería).
+
+En los recortes circulares las anotaciones no se salen del círculo y el fondo sigue siendo transparente.
+Si desactivas la vista previa en los ajustes, no aparece el botón **Editar**.
 
 ## Permisos
 
@@ -101,6 +129,7 @@ Abre la carpeta del proyecto y deja que Gradle sincronice (JDK 17, Android SDK 3
 app/src/main/java/com/floatshot/app/
 ├── capture/   captura (MediaProjection) y recorte
 ├── data/      ajustes y guardado de imágenes
+├── editor/    editor de capturas
 ├── overlay/   burbuja, menú, selector y vista previa
 ├── service/   servicio en primer plano
 └── ui/        pantalla principal en Compose

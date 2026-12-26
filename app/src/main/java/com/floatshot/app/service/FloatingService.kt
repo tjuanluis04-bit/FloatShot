@@ -32,6 +32,7 @@ import com.floatshot.app.data.CaptureMode
 import com.floatshot.app.data.SavedShot
 import com.floatshot.app.data.ScreenshotStore
 import com.floatshot.app.data.SettingsRepository
+import com.floatshot.app.editor.EditorActivity
 import com.floatshot.app.overlay.BubbleView
 import com.floatshot.app.overlay.DismissTargetView
 import com.floatshot.app.overlay.Haptics
@@ -112,6 +113,7 @@ class FloatingService : Service() {
     private var appliedSize = -1
     private var appliedOpacity = -1f
     private var settingsJob: Job? = null
+    private var editorJob: Job? = null
 
     // ------------------------------------------------------------------ ciclo de vida
 
@@ -194,6 +196,7 @@ class FloatingService : Service() {
             return
         }
         observeSettings()
+        observeEditor()
 
         val resultCode = intent.getIntExtra(EXTRA_RESULT_CODE, Activity.RESULT_CANCELED)
         val data = projectionData(intent)
@@ -263,6 +266,22 @@ class FloatingService : Service() {
         }
     }
 
+    /** Mientras el editor está en pantalla la burbuja se esconde para no tapar la imagen. */
+    private fun observeEditor() {
+        if (editorJob?.isActive == true) return
+        editorJob = scope.launch {
+            ServiceState.editorVisible.collect {
+                // En mitad de una captura no se toca: al terminar, restoreBubble() aplica el estado.
+                if (!busy && menu == null) applyBubbleVisibility()
+            }
+        }
+    }
+
+    private fun applyBubbleVisibility() {
+        bubble?.visibility =
+            if (ServiceState.editorVisible.value) View.INVISIBLE else View.VISIBLE
+    }
+
     private fun shutdown() {
         teardown()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
@@ -272,6 +291,8 @@ class FloatingService : Service() {
     private fun teardown() {
         settingsJob?.cancel()
         settingsJob = null
+        editorJob?.cancel()
+        editorJob = null
         closeMenu(animated = false, restoreBubble = false)
         cancelSelection()
         closePreview(animated = false)
@@ -337,7 +358,7 @@ class FloatingService : Service() {
 
     private fun restoreBubble() {
         bubble?.let {
-            it.visibility = View.VISIBLE
+            applyBubbleVisibility()
             it.dockEnabled = true
             it.scheduleDock()
         }
@@ -437,7 +458,7 @@ class FloatingService : Service() {
 
     /** La captura se detuvo: pide de nuevo el permiso con la actividad invisible. */
     private fun reconnect() {
-        bubble?.visibility = View.VISIBLE
+        applyBubbleVisibility()
         runCatching { startActivity(ProjectionRequestActivity.intent(this, goHome = false)) }
     }
 
@@ -592,6 +613,11 @@ class FloatingService : Service() {
                     openInGallery(saved)
                 }
 
+                override fun onEdit() {
+                    preview?.dismiss(0)
+                    openEditor(saved)
+                }
+
                 override fun onShare() {
                     share(saved)
                     preview?.dismiss(0)
@@ -638,6 +664,15 @@ class FloatingService : Service() {
             .setDataAndType(shot.uri, mimeOf(shot))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
         runCatching { startActivity(intent) }
+    }
+
+    private fun openEditor(shot: SavedShot) {
+        try {
+            // Permitido desde segundo plano porque la app tiene «mostrar sobre otras apps».
+            startActivity(EditorActivity.intent(this, shot))
+        } catch (e: Exception) {
+            toast(R.string.editor_load_failed)
+        }
     }
 
     private fun share(shot: SavedShot) {

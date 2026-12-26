@@ -52,11 +52,12 @@ object ScreenshotStore {
         bitmap: Bitmap,
         format: ImageFormat,
         mode: CaptureMode,
+        suffix: String = "",
     ): SavedShot? = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
         // Los recortes circulares necesitan transparencia, así que siempre van en PNG.
         val effective = if (mode == CaptureMode.CIRCLE) ImageFormat.PNG else format
-        val name = buildName(mode, effective)
+        val name = buildName(mode, effective, suffix)
         try {
             val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 saveScoped(appContext, bitmap, effective, name)
@@ -136,9 +137,9 @@ object ScreenshotStore {
         return items
     }
 
-    private fun buildName(mode: CaptureMode, format: ImageFormat): String {
+    private fun buildName(mode: CaptureMode, format: ImageFormat, suffix: String): String {
         val stamp = SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(Date())
-        return "FloatShot_${mode.key}_$stamp.${format.ext}"
+        return "FloatShot_${mode.key}_$stamp$suffix.${format.ext}"
     }
 
     /** El modo se guarda en el nombre del archivo: FloatShot_<modo>_<fecha>.<ext> */

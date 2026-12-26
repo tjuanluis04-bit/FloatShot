@@ -12,8 +12,8 @@ android {
         applicationId = "com.floatshot.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "1.2.0"
     }
 
     // Firma opcional del APK release. Si no se define KEYSTORE_PATH (por ejemplo en GitHub

@@ -535,6 +535,7 @@ fun SettingSlider(
     range: ClosedFloatingPointRange<Float>,
     onChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
+    onChangeFinished: (() -> Unit)? = null,
 ) {
     val c = FS.colors
     Column(modifier.fillMaxWidth()) {
@@ -551,6 +552,7 @@ fun SettingSlider(
         Slider(
             value = value,
             onValueChange = onChange,
+            onValueChangeFinished = onChangeFinished,
             valueRange = range,
             colors = SliderDefaults.colors(
                 thumbColor = c.accentB,
